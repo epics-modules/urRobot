@@ -18,7 +18,7 @@ void print_vector(const Container& vec) {
 }
 
 
-MAIN(testCollisions) {
+MAIN(testTrajectory) {
     testPlan(0);
 
     std::vector<double> sparse_traj = {
