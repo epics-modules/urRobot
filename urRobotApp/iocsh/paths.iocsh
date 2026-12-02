@@ -17,4 +17,4 @@ luash("$(URROBOT)/urRobotApp/iocsh/load_paths.lua", "P=$(PREFIX),N=$(N_PATH=10),
 
 # Functionality to edit sseq records for waypoint actions
 dbLoadRecords("$(CALC)/db/editSseq.db", "P=$(PREFIX),Q=ActionES:")
-doAfterIocInit("seq &editSseq, 'P=$(PREFIX),Q=ActionES:'")
+afterIocRunning("seq &editSseq, 'P=$(PREFIX),Q=ActionES:'")
