@@ -17,6 +17,7 @@
 #include "dashboard_driver.hpp"
 #include "spdlog/cfg/env.h"
 #include "spdlog/spdlog.h"
+#include "spdlog/fmt/ranges.h"
 
 // helpers for initHook and debug print wrapper
 namespace {
