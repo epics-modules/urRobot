@@ -28,8 +28,7 @@ EPICS support module for controlling robotic arms from Universal Robots.
 
 ## Supported Versions
 - **urRobot R3-0**: use with synApps 6-3.
-- **urRobot master**: waypoints and paths need lua master (newer than R3-1).
- The next lua, synApps, and urRobot releases are expected to remove this requirement.
+- **urRobot master**: Waypoint and path support requires base 7.0.10+ and lua master (newer than R3-1).
 
 Waypoints and paths are optional. Without them, lua is not required.
 
