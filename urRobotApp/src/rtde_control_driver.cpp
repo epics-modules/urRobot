@@ -234,6 +234,9 @@ RTDEControl::RTDEControl(const char* asyn_port_name, const char* dash_drv_name, 
     createParam("IK_REQUEST", asynParamFloat64Array, &ikRequestIndex_);
     createParam("IK_RESULT", asynParamFloat64Array, &ikResultIndex_);
 
+    setIntegerParam(asyncMoveDoneIndex_, 1);
+    setIntegerParam(motionDoneCountIndex_, 0);
+
     // gets log level from SPDLOG_LEVEL environment variable
     spdlog::cfg::load_env_levels();
 
