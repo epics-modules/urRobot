@@ -17,5 +17,5 @@ for n = 1, NPATHS do
         ZNAM = "Idle",
         ONAM = "Go",
     }
-    luaLoadFile("paths_seq.lua", string.format("P=%s,N=%d,KMAX=%d,CTRL_PORT=%s,STATE=path_seq_%d", P, n, KMAX, CTRL_PORT, n))
 end
+luaRunFile("paths_seq.lua", string.format("P=%s,NPATHS=%d,KMAX=%d,CTRL_PORT=%s", P, NPATHS, KMAX, CTRL_PORT))
