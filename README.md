@@ -26,6 +26,12 @@ EPICS support module for controlling robotic arms from Universal Robots.
 - GUIs in MEDM, caQtDM, and CSS-Phoebus
 - Supports all e-Series arms and CB-Series from CB3/CB3.1 software 3.3
 
+## Supported Versions
+- **urRobot R3-0**: use with synApps 6-3.
+- **urRobot master**: Waypoint and path support requires base 7.0.10+ and lua master (newer than R3-1).
+
+Waypoints and paths are optional. Without them, lua is not required.
+
 ## Documentation
 Full build instructions, IOC integration, usage guides, and PV reference:
 **https://epics-modules.github.io/urRobot/**

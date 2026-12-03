@@ -269,8 +269,9 @@ the Robotiq gripper, which many users may find useful out of the box.
 ## Paths
 
 After you have defined some waypoints, the provided path support allows you to define and save sequences
-of waypoints for the robot to follow. Each path is comprised of a number of `path_waypoint.db` instances
-and a `path.db` instance. Waypoints, actions, and paths are all loaded via `paths.iocsh`.
+of waypoints for the robot to follow. Each path is comprised of a number of `path_waypoint.db` instances.
+Waypoints, actions, and paths are all loaded via `paths.iocsh`. Path execution is done by
+`paths_seq.lua`, which runs one state machine per path using the lua module's `seq` library.
 
 After selecting "Paths" from the main menu, you will get the path_top10x screen:
 
@@ -302,6 +303,16 @@ and place operation. From left to right, each line contains the following:
 robot will move to each waypoint, execute the waypoint action, then move to the next waypoint in the path.
 The stop button will stop motion immediately and abort the path. This means that you must start the path from
 the beginning if it has been stopped. There is no way to pause a path at this time.
+
+Path execution rules:
+- Only one path can run at a time. Go on a second path is rejected while a path is running.
+- Go is rejected if the safety status is not normal (`$(P)Receive:SafetyStatusBits != 1`).
+- A path stops if another motion (e.g. a manual waypoint move) is in progress when it tries to start a move.
+- A path stops if the driver does not accept a move within 5 s, e.g. when the target waypoint is
+disabled or outside the safety limits.
+- A path stops if a move and its action do not complete within 300 s.
+- A safety event stops the path. Any action override is restored when a path stops.
+- The path prints the reason it ended or was rejected in the IOC console.
 
 Let's give a quick example. Say you have defined $(P)WaypointL:3 and you want to set the first
 point in your path to be WaypointL:3 and to make sure that the gripper is open.

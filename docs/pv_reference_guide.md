@@ -385,14 +385,16 @@ robot controller, `caput Dashboard:Play 1` and `caput Dashboard:Play.PROC 1` (an
 
 ***
 
-## path.db
+## Path records
+
+Created by `load_paths.lua` for each path `$(N)`.
 
 ***Outputs***
 
 | Record  | Type   | Description   |
 |-------------- | -------------- | -------------- |
 | Path$(N)    | stringout     | Description of path     |
-| Path$(N):Go    | luascript     | Executes path     |
+| Path$(N):Go    | bo     | Write 1 to execute path. Returns to 0 when the path ends or is rejected     |
 
 ***
 

@@ -16,12 +16,12 @@
     <name>message button #6</name>
     <actions>
       <action type="write_pv">
-        <pv_name>$(P)Path$(N1):Go.PROC</pv_name>
+        <pv_name>$(P)Path$(N1):Go.VAL</pv_name>
         <value>1</value>
         <description>Write</description>
       </action>
     </actions>
-    <pv_name>$(P)Path$(N1):Go.PROC</pv_name>
+    <pv_name>$(P)Path$(N1):Go.VAL</pv_name>
     <text>Go</text>
     <x>125</x>
     <y>60</y>
@@ -36,12 +36,12 @@
     <name>message button #9</name>
     <actions>
       <action type="write_pv">
-        <pv_name>$(P)Path$(N2):Go.PROC</pv_name>
+        <pv_name>$(P)Path$(N2):Go.VAL</pv_name>
         <value>1</value>
         <description>Write</description>
       </action>
     </actions>
-    <pv_name>$(P)Path$(N2):Go.PROC</pv_name>
+    <pv_name>$(P)Path$(N2):Go.VAL</pv_name>
     <text>Go</text>
     <x>125</x>
     <y>81</y>
@@ -56,12 +56,12 @@
     <name>message button #12</name>
     <actions>
       <action type="write_pv">
-        <pv_name>$(P)Path$(N3):Go.PROC</pv_name>
+        <pv_name>$(P)Path$(N3):Go.VAL</pv_name>
         <value>1</value>
         <description>Write</description>
       </action>
     </actions>
-    <pv_name>$(P)Path$(N3):Go.PROC</pv_name>
+    <pv_name>$(P)Path$(N3):Go.VAL</pv_name>
     <text>Go</text>
     <x>125</x>
     <y>101</y>
@@ -76,12 +76,12 @@
     <name>message button #15</name>
     <actions>
       <action type="write_pv">
-        <pv_name>$(P)Path$(N4):Go.PROC</pv_name>
+        <pv_name>$(P)Path$(N4):Go.VAL</pv_name>
         <value>1</value>
         <description>Write</description>
       </action>
     </actions>
-    <pv_name>$(P)Path$(N4):Go.PROC</pv_name>
+    <pv_name>$(P)Path$(N4):Go.VAL</pv_name>
     <text>Go</text>
     <x>125</x>
     <y>121</y>
@@ -96,12 +96,12 @@
     <name>message button #18</name>
     <actions>
       <action type="write_pv">
-        <pv_name>$(P)Path$(N5):Go.PROC</pv_name>
+        <pv_name>$(P)Path$(N5):Go.VAL</pv_name>
         <value>1</value>
         <description>Write</description>
       </action>
     </actions>
-    <pv_name>$(P)Path$(N5):Go.PROC</pv_name>
+    <pv_name>$(P)Path$(N5):Go.VAL</pv_name>
     <text>Go</text>
     <x>125</x>
     <y>141</y>
