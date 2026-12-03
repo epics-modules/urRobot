@@ -11,9 +11,9 @@
 epicsEnvSet("LUA_SCRIPT_PATH", "$(LUA_SCRIPT_PATH=):$(URROBOT)/urRobotApp/src/lua")
 
 # Load waypoint and path databases
-luash("$(URROBOT)/urRobotApp/iocsh/load_waypoints.lua", "P=$(PREFIX),N=$(N_WP=30)")
-luash("$(URROBOT)/urRobotApp/iocsh/load_actions.lua", "P=$(PREFIX),N=$(N_ACTIONS=10)")
-luash("$(URROBOT)/urRobotApp/iocsh/load_paths.lua", "P=$(PREFIX),N=$(N_PATH=10),K=$(N_PATH_WP=30),CTRL_PORT=$(CTRL_PORT=rtde_ctrl)")
+luaShell("$(URROBOT)/urRobotApp/iocsh/load_waypoints.lua", "P=$(PREFIX),N=$(N_WP=30)")
+luaShell("$(URROBOT)/urRobotApp/iocsh/load_actions.lua", "P=$(PREFIX),N=$(N_ACTIONS=10)")
+luaShell("$(URROBOT)/urRobotApp/iocsh/load_paths.lua", "P=$(PREFIX),N=$(N_PATH=10),K=$(N_PATH_WP=30),CTRL_PORT=$(CTRL_PORT=rtde_ctrl)")
 
 # Functionality to edit sseq records for waypoint actions
 dbLoadRecords("$(CALC)/db/editSseq.db", "P=$(PREFIX),Q=ActionES:")
