@@ -697,8 +697,6 @@ record(ao, "$(P)Control:PoseXTweakVal")
     field(VAL, 1)
     field(EGU, "mm")
     field(PREC, 4)
-    field(DRVH, "100.0")
-    field(DRVL, "0.0")
 }
 record(calcout, "$(P)Control:PoseXTweakFwd")
 {
@@ -742,8 +740,6 @@ record(ao, "$(P)Control:PoseYTweakVal")
     field(VAL, 1)
     field(EGU, "mm")
     field(PREC, 4)
-    field(DRVH, "100")
-    field(DRVL, "0.0")
 }
 record(calcout, "$(P)Control:PoseYTweakFwd")
 {
@@ -788,8 +784,6 @@ record(ao, "$(P)Control:PoseZTweakVal")
     field(VAL, 1)
     field(EGU, "mm")
     field(PREC, 4)
-    field(DRVH, "100")
-    field(DRVL, "0.0")
 }
 record(calcout, "$(P)Control:PoseZTweakFwd")
 {
