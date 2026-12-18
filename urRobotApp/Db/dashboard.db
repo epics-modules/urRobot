@@ -23,11 +23,13 @@ record(bi, "$(P)Dashboard:IsInRemoteControl")
     field(SCAN, "I/O Intr")
 }
 
-record(bi, "$(P)Dashboard:Running")
+record(bi, "$(P)Dashboard:URPRunning")
 {
-    field(DESC, "Program runnning status")
+    field(DESC, "If a .urp program is running")
     field(DTYP, "asynInt32")
-    field(INP,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))IS_RUNNING")
+    field(ZNAM, "Stopped")
+    field(ONAM, "Playing")
+    field(INP,  "@asyn($(PORT),$(ADDR=0),$(TIMEOUT=1))URP_RUNNING")
     field(VAL, 0)
     field(SCAN, "I/O Intr")
 }
