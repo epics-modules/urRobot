@@ -74,7 +74,6 @@ class URDashboard : public asynPortDriver {
     int restartSafetyIndex_;        ///< restart safety configuration
 
     /// Readback status (updated by poll thread)
-    int isRunningIndex_;         ///< 1 when a program is running
     int polyscopeVersionIndex_;  ///< PolyScope version string (octet)
     int serialNumberIndex_;      ///< robot serial number (octet)
     int robotModeIndex_;         ///< current robot mode string (octet)
@@ -84,4 +83,5 @@ class URDashboard : public asynPortDriver {
     int safetyStatusIndex_;      ///< current safety status string (octet)
     int isProgramSavedIndex_;    ///< 1 when loaded program is saved
     int isInRemoteControlIndex_; ///< 1 when robot is in remote control mode
+    int urpRunningIndex_;        ///< 1 when a .urp program is running
 };

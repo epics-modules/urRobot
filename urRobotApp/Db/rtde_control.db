@@ -18,6 +18,17 @@ record(bi, "$(P)Control:Steady")
     field(SCAN, "I/O Intr")
 }
 
+record(calcout, "$(P)Control:reupload_after_urp")
+{
+    field(INPA, "$(P)Dashboard:URPRunning.RVAL CP")
+    field(INPB, "$(P)Control:Connected.RVAL")
+    field(CALC, "A || !B")
+    field(OOPT, "Transition To Zero")
+    field(DOPT, "Use OCAL")
+    field(OCAL, "1")
+    field(OUT, "$(P)Control:ReuploadControlScript.PROC")
+}
+
 record(calcout, "$(P)Control:dash_trig_disconnect")
 {
     field(INPA, "$(P)Dashboard:IsInRemoteControl.RVAL CP")
