@@ -31,7 +31,7 @@ robot controller, `caput Dashboard:Play 1` and `caput Dashboard:Play.PROC 1` (an
 | Dashboard:Connected    | bi     | 1 if connected to the dashboard client, otherwise 0     |
 | Dashboard:IsProgramSaved    | bi     |  1 if the currently loaded program is saved, otherwise 0    |
 | Dashboard:IsInRemoteControl    | bi     | 1 if the controller is in remote control mode, otherwise 0     |
-| Dashboard:Running    | bi     | 1 if the currently loaded program is running, otherwise 0    |
+| Dashboard:URPRunning    | bi     | 1 if a .urp program is running, otherwise 0 |
 | Dashboard:PolyscopeVersion    | stringin     | Polyscope version   |
 | Dashboard:SerialNumber    | stringin     | Serial number     |
 | Dashboard:ProgramState    | stringin     | Program state     |

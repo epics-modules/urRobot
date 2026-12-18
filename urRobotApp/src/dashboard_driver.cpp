@@ -46,7 +46,6 @@ URDashboard::URDashboard(const char* asyn_port_name, const char* robot_ip, doubl
     createParam("CONNECT", asynParamInt32, &connectIndex_);
     createParam("DISCONNECT", asynParamInt32, &disconnectIndex_);
     createParam("SHUTDOWN", asynParamInt32, &shutdownIndex_);
-    createParam("IS_RUNNING", asynParamInt32, &isRunningIndex_);
     createParam("CLOSE_POPUP", asynParamInt32, &closePopupIndex_);
     createParam("POPUP", asynParamOctet, &popupIndex_);
     createParam("CLOSE_SAFETY_POPUP", asynParamInt32, &closeSafetyPopupIndex_);
@@ -64,6 +63,7 @@ URDashboard::URDashboard(const char* asyn_port_name, const char* robot_ip, doubl
     createParam("SAFETY_STATUS", asynParamOctet, &safetyStatusIndex_);
     createParam("IS_PROGRAM_SAVED", asynParamInt32, &isProgramSavedIndex_);
     createParam("IS_IN_REMOTE_CONTROL", asynParamInt32, &isInRemoteControlIndex_);
+    createParam("URP_RUNNING", asynParamInt32, &urpRunningIndex_);
 
     // gets log level from SPDLOG_LEVEL environment variable
     spdlog::cfg::load_env_levels();
@@ -96,8 +96,6 @@ void URDashboard::poll() {
         try {
             if (ur_dashboard_ && ur_dashboard_->isConnected()) {
                 setIntegerParam(isConnectedIndex_, 1);
-                setIntegerParam(isRunningIndex_, ur_dashboard_->running());
-                setStringParam(programStateIndex_, ur_dashboard_->programState());
                 setStringParam(robotModeIndex_, ur_dashboard_->robotmode());
                 setStringParam(loadedProgramIndex_, ur_dashboard_->getLoadedProgram());
                 setStringParam(safetyStatusIndex_, ur_dashboard_->safetystatus());
@@ -107,6 +105,25 @@ void URDashboard::poll() {
                 } else {
                     setIntegerParam(isInRemoteControlIndex_, 1);
                 }
+
+                // Parse the program state string to determine if .urp is running
+                std::string program_state = ur_dashboard_->programState();
+                setStringParam(programStateIndex_, program_state);
+                const auto start = program_state.find_first_not_of(" \t\n\r");
+                if (start != std::string::npos) {
+                    const auto end = program_state.find_first_of(" \t\n\r", start);
+                    auto state_str = program_state.substr(start, end == std::string::npos ? end : end - start);
+                    if (state_str == "PLAYING" || state_str == "PAUSED") {
+                        setIntegerParam(urpRunningIndex_, 1);
+                    } else if (state_str == "STOPPED") {
+                        setIntegerParam(urpRunningIndex_, 0);
+                    } else {
+                        spdlog::error("Got unexpected value for program state: {}", program_state);
+                    }
+                } else {
+                    spdlog::error("Got unexpected value for program state: {}", program_state);
+                }
+
             } else {
                 setIntegerParam(isConnectedIndex_, 0);
             }
